@@ -352,9 +352,13 @@ class InitV2TestCase(unittest.TestCase):
             self.assertIn("base: '/pixivflow/'", cfg_text)
             self.assertIn("'🎨 PixivFlow'", cfg_text)
             workflow = root / ".github/workflows/docs.yml"
-            self.assertIn("actions/setup-node@v7", workflow.read_text())
-            self.assertIn("node-version: 22", workflow.read_text())
-            self.assertIn("cache: npm", workflow.read_text())
+            workflow_text = workflow.read_text(encoding="utf-8")
+            self.assertIn("actions/setup-node@v7", workflow_text)
+            self.assertIn("node-version: 22", workflow_text)
+            self.assertIn("cache: npm", workflow_text)
+            self.assertIn("  build:\n", workflow_text)
+            self.assertIn("  deploy:\n", workflow_text)
+            self.assertIn("    needs: build\n", workflow_text)
             # A downstream Dependabot edit must match the upstream generator;
             # update remains idempotent and does not revert it to the old major.
             before = workflow.read_bytes()
