@@ -5,4 +5,5 @@
 - 规范
   - [文件与命名规范](/CONVENTIONS.md)
   - [导航规则](/NAVIGATION.md)
+  - [编写技术教材站](/LEARNING-SITE.md)
   - [升级模板](/UPGRADE.md)

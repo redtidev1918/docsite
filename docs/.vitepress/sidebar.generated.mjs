@@ -31,6 +31,10 @@ export default {
           "link": "/NAVIGATION"
         },
         {
+          "text": "编写技术教材站",
+          "link": "/LEARNING-SITE"
+        },
+        {
           "text": "升级模板",
           "link": "/UPGRADE"
         }
@@ -65,6 +69,10 @@ export default {
         {
           "text": "Navigation Rules",
           "link": "/en/NAVIGATION"
+        },
+        {
+          "text": "Write a technical learning site",
+          "link": "/en/LEARNING-SITE"
         },
         {
           "text": "Upgrade",

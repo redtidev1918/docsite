@@ -5,4 +5,5 @@
 - Conventions
   - [File Conventions](/en/CONVENTIONS.md)
   - [Navigation Rules](/en/NAVIGATION.md)
+  - [Write a technical learning site](/en/LEARNING-SITE.md)
   - [Upgrade](/en/UPGRADE.md)
