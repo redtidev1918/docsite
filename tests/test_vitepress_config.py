@@ -61,6 +61,25 @@ class ConfigSafetyTestCase(unittest.TestCase):
                 docsite.with_defaults(cfg)
 
 
+class SidebarThemeTestCase(unittest.TestCase):
+    def test_default_theme_is_managed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(docsite._v2_sidebar_theme_targets(root),
+                             [docsite.VP_SIDEBAR_FOLLOW, docsite.VP_THEME_ENTRY])
+            index = root / docsite.VP_THEME_ENTRY
+            index.parent.mkdir(parents=True)
+            index.write_text("// docsite: managed file", encoding="utf-8")
+            self.assertIn(docsite.VP_THEME_ENTRY, docsite._v2_sidebar_theme_targets(root))
+            index.write_text("// my custom theme", encoding="utf-8")
+            self.assertEqual(docsite._v2_sidebar_theme_targets(root), [docsite.VP_SIDEBAR_FOLLOW])
+            index.unlink()
+            index.with_suffix(".mjs").write_text("// alternative theme", encoding="utf-8")
+            self.assertEqual(docsite._v2_sidebar_theme_targets(root), [docsite.VP_SIDEBAR_FOLLOW])
+            (root / docsite.VP_SIDEBAR_FOLLOW).write_text("<!-- custom -->", encoding="utf-8")
+            self.assertEqual(docsite._v2_sidebar_theme_targets(root), [])
+
+
 class LinkConversionTestCase(unittest.TestCase):
     def test_md_suffix_stripped(self):
         self.assertEqual(docsite._vp_link("/QUICKSTART.md"), "/QUICKSTART")

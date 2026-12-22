@@ -227,6 +227,24 @@ V2_MANAGED = {
 GITIGNORE_ENTRIES = ["node_modules/", "docs/.vitepress/dist/", "docs/.vitepress/cache/"]
 
 
+VP_THEME_ENTRY = Path("docs/.vitepress/theme/index.ts")
+VP_SIDEBAR_FOLLOW = Path("docs/.vitepress/theme/SidebarFollow.vue")
+THEME_ENTRY_SUFFIXES = (".js", ".ts", ".mjs", ".mts", ".cjs", ".cts", ".jsx", ".tsx")
+
+
+def _v2_sidebar_theme_targets(root):
+    """Do not replace a project theme or a component with the same name."""
+    entry = root / VP_THEME_ENTRY
+    custom_entry = any(
+        path.is_file() and (path != entry or not is_managed(path))
+        for path in (entry.with_suffix(ext) for ext in THEME_ENTRY_SUFFIXES)
+    )
+    component = root / VP_SIDEBAR_FOLLOW
+    if component.is_file() and not is_managed(component):
+        return []
+    return [VP_SIDEBAR_FOLLOW] if custom_entry else [VP_SIDEBAR_FOLLOW, VP_THEME_ENTRY]
+
+
 def engine_version():
     """模板锁定的 VitePress 版本(写进各仓库 .docsite.json 的 engineVersion)。"""
     pkg = json.loads((TEMPLATE / "package.json").read_text(encoding="utf-8"))
@@ -303,6 +321,9 @@ def _write_v2_managed(cfg, root=".", verbose=True):
     wrote.append(VP_CONFIG_REL)
     write_sidebars(root)
     wrote.append(VP_SIDEBAR_REL)
+    for rel in _v2_sidebar_theme_targets(root):
+        write_file(root / rel, (TEMPLATE / rel).read_text(encoding="utf-8"), overwrite=True)
+        wrote.append(rel)
     write_file(root / "docs/public/.nojekyll", "", overwrite=True)
     wrote.append(Path("docs/public/.nojekyll"))
     for tpl, rel in SYNCED.items():
@@ -607,6 +628,12 @@ def _check_v2_files(root):
             rows.append((root.name, VP_CONFIG_REL.as_posix(), "DRIFT", "与模板渲染结果不一致"))
         else:
             rows.append((root.name, VP_CONFIG_REL.as_posix(), "ok", ""))
+
+    for rel in _v2_sidebar_theme_targets(root):
+        target = root / rel
+        state = ("MISSING" if not target.is_file() else
+                 "ok" if target.read_bytes() == (TEMPLATE / rel).read_bytes() else "DRIFT")
+        rows.append((root.name, rel.as_posix(), state, "-" if state == "ok" else "运行 update"))
 
     # sidebar.generated.mjs ↔ _sidebar.md 一致性
     gen = root / VP_SIDEBAR_REL
