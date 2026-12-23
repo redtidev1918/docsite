@@ -224,7 +224,7 @@ V2_MANAGED = {
     "package-lock.json": Path("package-lock.json"),
     ".github/workflows/docs.yml": Path(".github/workflows/docs.yml"),
 }
-GITIGNORE_ENTRIES = ["node_modules/", "docs/.vitepress/dist/", "docs/.vitepress/cache/"]
+GITIGNORE_ENTRIES = ["node_modules/", "docs/.vitepress/dist/", "docs/.vitepress/cache/", "docs/public/version.json"]
 
 
 VP_THEME_ENTRY = Path("docs/.vitepress/theme/index.ts")
