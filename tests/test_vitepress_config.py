@@ -66,7 +66,8 @@ class SidebarThemeTestCase(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.assertEqual(docsite._v2_sidebar_theme_targets(root),
-                             [docsite.VP_SIDEBAR_FOLLOW, docsite.VP_LIVE_READING_UPDATES, docsite.VP_THEME_ENTRY])
+                             [docsite.VP_SIDEBAR_FOLLOW, docsite.VP_OUTLINE_FOLLOW,
+                              docsite.VP_LIVE_READING_UPDATES, docsite.VP_THEME_ENTRY])
             index = root / docsite.VP_THEME_ENTRY
             index.parent.mkdir(parents=True)
             index.write_text("// docsite: managed file", encoding="utf-8")
@@ -78,6 +79,26 @@ class SidebarThemeTestCase(unittest.TestCase):
             self.assertEqual(docsite._v2_sidebar_theme_targets(root), [docsite.VP_SIDEBAR_FOLLOW])
             (root / docsite.VP_SIDEBAR_FOLLOW).write_text("<!-- custom -->", encoding="utf-8")
             self.assertEqual(docsite._v2_sidebar_theme_targets(root), [])
+
+    def test_project_outline_component_is_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outline = root / docsite.VP_OUTLINE_FOLLOW
+            outline.parent.mkdir(parents=True)
+            outline.write_text("<!-- custom outline -->", encoding="utf-8")
+            self.assertEqual(docsite._v2_sidebar_theme_targets(root), [])
+            self.assertEqual(outline.read_text(encoding="utf-8"), "<!-- custom outline -->")
+
+    def test_default_theme_mounts_outline_without_replacing_other_slots(self):
+        root = DOCSITE.parent
+        template = root / "template"
+        outline = template / docsite.VP_OUTLINE_FOLLOW
+        entry = template / docsite.VP_THEME_ENTRY
+        self.assertTrue(docsite.is_managed(outline))
+        for rel in (docsite.VP_THEME_ENTRY, docsite.VP_OUTLINE_FOLLOW):
+            self.assertEqual((root / rel).read_bytes(), (template / rel).read_bytes())
+        for slot in ("aside-outline-after", "sidebar-nav-after", "layout-bottom"):
+            self.assertIn(slot, entry.read_text(encoding="utf-8"))
 
 
 class LinkConversionTestCase(unittest.TestCase):
