@@ -48,5 +48,5 @@ const manifest = {
     ? `https://github.com/${repository}/commit/${commit}`
     : '',
 }
-writeFileSync(join(publicRoot, 'version.json'), JSON.stringify(manifest, null, 2) + '\\n', 'utf8')
+writeFileSync(join(publicRoot, 'version.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
 console.log(`[docsite] version manifest: ${Object.keys(pages).length} Markdown pages, commit ${commit}`)
