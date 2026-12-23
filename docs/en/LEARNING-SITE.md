@@ -32,6 +32,31 @@ This example is for `docs/en/_sidebar.md`. Replace the paths with pages that exi
 
 Keep Chinese navigation in `docs/_sidebar.md` with paths for that locale. If the reference section grows, use the site's theme to collapse reference groups where supported. Keep the reading sequence easy to find. After editing a sidebar source, run the docsite CLI commands `update` and `navcheck .` from the site repository root. See [Navigation rules](/en/NAVIGATION.md).
 
+## Publish an isolated site from a mixed or private repository
+
+A public reading site does not require a public source repository. Keep the full local reading site separate from public output; publish only approved chapters and dependencies.
+
+1. **Define the publication allowlist.** List pages, interactive components, their data, images and required theme resources. Do not copy the entire docs tree, public directory or existing configuration. Build hooks, development middleware, search indexes and theme imports can expose internal files.
+2. **Build in isolation.** Copy the allowlist to a fresh staging directory, generate a dedicated configuration, and remove or rewrite links to excluded material in the staged copy (plain text is acceptable). Preserve the original Markdown. Remove private source, edit and internal-document links; retain only approved references.
+3. **Inspect the real output.** Build from the lockfile, then audit HTML, JS, CSS, JSON, SVG and other text assets in the exact deployment directory. Review allowed binary assets too. Define expected pages and allowed file extensions independently of the current build. Disable source maps and exclude credentials, contact details, local paths, internal directories and private media. Hiding a page from navigation is not access control.
+4. **Fail closed.** Put build and audit in the same release command. Keep existing GitHub Pages deployments when appropriate. For a public site backed by a private repository, Cloudflare Workers Static Assets with Git integration is an alternative: grant access only to the intended repo, select the production branch and disable unwanted public previews. Match VitePress base to the target root or Pages subpath. Verify the homepage, representative chapter, search and excluded routes after deployment; exercise a normal production-branch update as well. Consult current official platform documentation and the project's existing CLI for exact settings.
+
+The optional, standard-library Python [verify_public_dist.py](https://github.com/redtidev1918/docsite/blob/main/skills/docsite-publish/scripts/verify_public_dist.py) checks a built directory. Copy and adapt the [example policy](https://github.com/redtidev1918/docsite/blob/main/skills/docsite-publish/assets/public-policy.example.json) to your actual expected HTML pages; `files` lists optional exact files and `assets` allows suffixes under specific directories:
+
+```bash
+python3 /path/to/docsite/skills/docsite-publish/scripts/verify_public_dist.py build/public/dist --policy public-policy.json
+```
+
+Use `--deny-file` with a UTF-8 file outside the output containing one forbidden literal per line. Do not commit real names, email addresses or internal repository paths to a public template or print them in CI logs; materialize the file from secrets in CI if needed. Default output reports categories without matched values or filenames; `--show-paths` is for local diagnosis only. The gate checks the output allowlist and selected privacy patterns. It does not inspect binary contents or cover every encoding and does not replace checks of links, anchors, interactions or manual privacy review. Existing docsite builds are unchanged.
+
+## Keep maintenance proportional
+
+- Batch related fixes. Prioritize prerequisites used before they are taught, undefined terms, unmet cross-chapter promises and examples with incorrect preconditions. Build, check links/navigation and audit once after a batch; focus browser regressions on changed UI or interactions instead of freezing every chapter repeatedly.
+- Separate technical correctness, teaching continuity and actual learner outcomes. A successful build only demonstrates engineering checks. Without real readers independently completing a transfer task, do not mark learning effectiveness verified.
+- Maintain after publication: read, fix and push. Run the same gate on production branch updates. Do not add release ceremonies, repeated approvals or planning documents for ordinary Markdown edits.
+
+See the reusable [docsite-publish skill](https://github.com/redtidev1918/docsite/tree/main/skills/docsite-publish) for agent workflows.
+
 ## Pre-publish checklist
 
 - [ ] **Check the reading path.** Open the first chapter from the homepage and follow the next chapter link. Review heading order, prerequisites, first uses of terms, and counterexamples.

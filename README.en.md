@@ -32,6 +32,8 @@ python3 /tmp/docsite/docsite.py build
 
 Review the diff, backups and disabled legacy workflow. Remove legacy files after the build and preview pass. Upgrade each repository in its own PR.
 
+For technical learning sites, private-source/public-site isolation, and automatic publication, see the [learning site guide](docs/en/LEARNING-SITE.md) and [reusable skill](skills/docsite-publish/SKILL.md).
+
 [Quick Start](docs/en/QUICKSTART.md) · [Conventions](docs/en/CONVENTIONS.md) · [Navigation](docs/en/NAVIGATION.md) · [Upgrade and rollback](docs/en/UPGRADE.md) · [Website](https://redtidev1918.github.io/docsite/)
 
 MIT.

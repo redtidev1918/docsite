@@ -1,0 +1,7 @@
+{
+  "pages": ["index.html", "chapter-1.html", "404.html"],
+  "files": ["hashmap.json", ".nojekyll"],
+  "assets": {
+    "assets": [".js", ".css", ".svg", ".woff2"]
+  }
+}
