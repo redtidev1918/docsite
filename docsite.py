@@ -224,12 +224,13 @@ V2_MANAGED = {
     "package-lock.json": Path("package-lock.json"),
     ".github/workflows/docs.yml": Path(".github/workflows/docs.yml"),
 }
-GITIGNORE_ENTRIES = ["node_modules/", "docs/.vitepress/dist/", "docs/.vitepress/cache/"]
+GITIGNORE_ENTRIES = ["node_modules/", "docs/.vitepress/dist/", "docs/.vitepress/cache/", "docs/public/version.json"]
 
 
 VP_THEME_ENTRY = Path("docs/.vitepress/theme/index.ts")
 VP_SIDEBAR_FOLLOW = Path("docs/.vitepress/theme/SidebarFollow.vue")
-THEME_ENTRY_SUFFIXES = (".js", ".ts", ".mjs", ".mts", ".cjs", ".cts", ".jsx", ".tsx")
+VP_LIVE_READING_UPDATES = Path("docs/.vitepress/theme/components/LiveReadingUpdates.vue")
+THEME_ENTRY_SUFFIXES = (".js", ".ts", ".mjs", ".mts", ".cjs", ".jsx", ".tsx")
 
 
 def _v2_sidebar_theme_targets(root):
@@ -239,10 +240,14 @@ def _v2_sidebar_theme_targets(root):
         path.is_file() and (path != entry or not is_managed(path))
         for path in (entry.with_suffix(ext) for ext in THEME_ENTRY_SUFFIXES)
     )
-    component = root / VP_SIDEBAR_FOLLOW
-    if component.is_file() and not is_managed(component):
+    sidebar = root / VP_SIDEBAR_FOLLOW
+    updates = root / VP_LIVE_READING_UPDATES
+    if ((sidebar.is_file() and not is_managed(sidebar))
+            or (updates.is_file() and not is_managed(updates))):
         return []
-    return [VP_SIDEBAR_FOLLOW] if custom_entry else [VP_SIDEBAR_FOLLOW, VP_THEME_ENTRY]
+    if custom_entry:
+        return [VP_SIDEBAR_FOLLOW]
+    return [VP_SIDEBAR_FOLLOW, VP_LIVE_READING_UPDATES, VP_THEME_ENTRY]
 
 
 def engine_version():

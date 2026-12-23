@@ -69,6 +69,8 @@ docs/
 
 ## 日常使用
 
+VitePress 默认主题会在读者阅读时每 60 秒检查一次页面版本。检测到更新后只显示提示，不会自动替换正文；当前页面更新时，读者可以选择刷新并恢复原来的锚点或滚动位置。构建会自动生成 `docs/public/version.json`，无需手工维护。自定义主题不会被强行覆盖；需要时可参考模板中的 `LiveReadingUpdates.vue` 接入。
+
 1. 往 `docs/` 增加或修改 `.md` 文件。
 2. 在 `docs/_sidebar.md` 中用根绝对路径加入口，例如 `- [架构](/ARCHITECTURE.md)`。
 3. 修改侧边栏后运行 `python3 /tmp/docsite/docsite.py update`，再构建预览并推送。
