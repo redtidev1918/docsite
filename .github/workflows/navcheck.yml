@@ -42,7 +42,7 @@ jobs:
           gh auth setup-git --hostname github.com
           mkdir -p repos
           for r in PixivFlow pixiv-token-getter pixivflow-telepost-deploy TelePost \
-                   DAKit TelePress pixivflow-webui ParaNote Graf \
+                   DAKit TelePress pixivflow-webui ParaNote \
                    DeviantDrop deviantart-downloader DAViewer NekoTime releasegraph \
                    docsite; do
             echo "Checking out redtidev1918/$r"
