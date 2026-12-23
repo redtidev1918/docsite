@@ -51,7 +51,7 @@ onMounted(async () => {
           if (state.hash && document.getElementById(decodeURIComponent(state.hash.slice(1)))) {
             location.hash = state.hash
           } else {
-            window.scrollTo({ top: state.scrollY, behavior: 'instant' })
+            window.scrollTo({ top: state.scrollY, behavior: 'auto' })
           }
           sessionStorage.removeItem('docsite-reading-position')
         })
