@@ -14,7 +14,7 @@ python3 /tmp/docsite/docsite.py build
 python3 /tmp/docsite/docsite.py preview
 ```
 
-v2 的 `update` 会重写 package.json/lock、config.mts、docs.yml、public/.nojekyll 和下载页脚本，补齐 .gitignore，并从 `_sidebar.md` 生成导航。正文和 `_sidebar.md` 不会被覆盖。站点配置改 `.docsite.json`，导航改 `_sidebar.md`。
+v2 的 `update` 会重写 package.json/lock、config.mts、docs.yml、public/.nojekyll、默认主题组件和下载页脚本，补齐 .gitignore，并从 `_sidebar.md` 生成导航。默认主题包含非打断式阅读更新提示；构建时生成 `docs/public/version.json`，记录 Markdown 页面 SHA-256。正文和 `_sidebar.md` 不会被覆盖。站点配置改 `.docsite.json`，导航改 `_sidebar.md`。
 
 已有 Node 项目请在 `.docsite.json` 设置 `"packageMode": "merge"`，新接入也可用 `init --package-mode merge`。update 只合并 docs:* scripts 和固定版本的 VitePress 开发依赖，保留业务字段与原 lock；随后运行 `npm install` 更新锁文件。若已有同名 docs:* 命令且内容不同，会报错，需先人工合并。
 
