@@ -10,7 +10,7 @@ type VersionManifest = {
 }
 
 const { page } = useData()
-const currentPage = computed(() => (page.value.relativePath || '').replaceAll('\\\\', '/'))
+const currentPage = computed(() => page.value.relativePath || '')
 const update = ref<VersionManifest | null>(null)
 const currentPageChanged = ref(false)
 const dismissed = ref(false)
