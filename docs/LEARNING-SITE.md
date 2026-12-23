@@ -12,6 +12,8 @@
 4. **让正文可以独立阅读。** 用原生折叠块收纳思考题、答案或长代码。机制适合动手观察时，再加交互组件。让读者改变一个条件并预测结果，正文仍应解释同一原理。
 5. **让读者带着上下文问 AI。** 提供可复制的问题，写清读者已经知道什么、要解释哪个结果，以及可公开引用的资料。正文保留关键分支、反例和证据。发布前由作者核对源码和结论。
 
+中文写作可复用 [plain-chinese-docs](https://github.com/redtidev1918/docsite/tree/main/skills/plain-chinese-docs)。需要结合实际代码绘制分层架构图、类图、时序或状态图时，使用 [source-diagrams](https://github.com/redtidev1918/docsite/tree/main/skills/source-diagrams)，先核对源码和版本再判断图的层次与关系。
+
 ## 导航示例
 
 首页用一段话说明教材适合谁，并给出学习入口和反查入口。侧边栏只链接独立页面。各章的小节由页内目录组织。并列概念可以按读者需要查找的顺序放进索引，章节编号只用于学习主线。
@@ -56,6 +58,32 @@ python3 /path/to/docsite/skills/docsite-publish/scripts/verify_public_dist.py bu
 - 发布后边阅读边修正，生产分支更新触发同一条门禁。不要为普通 Markdown 编辑追加版本发行仪式、重复审批或额外规划文档。
 
 供 Agent 重用的简明流程位于 [docsite-publish 技能](https://github.com/redtidev1918/docsite/tree/main/skills/docsite-publish)。
+
+## VitePress 样式兼容：侧栏滚动条与长标题
+
+默认主题侧栏宽度较窄时，长站点标题可能与滚动条或导航区域重叠。先在当前主题和浏览器中复现问题，不把特定站点的参数当成全局主题规范。一次 VitePress 1.6.4 公开站实际修复采用了以下局部样式（原侧栏宽度约 272px）：
+
+```css
+:root {
+  --vp-sidebar-width: 296px;
+}
+
+@media (min-width: 960px) {
+  .VPNavBarTitle.has-sidebar .title {
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .VPSidebar {
+    scrollbar-width: thin;
+  }
+}
+```
+
+这组数值是一个经过使用的起点，而非所有主题的最佳尺寸。长到仍然放不下的标题应改用合理换行或缩短标题，不靠隐藏滚动条、绝对定位遮挡内容。选择器、变量及 960px 断点依赖 VitePress 默认主题版本，升级后重新核对。样式加到项目自己维护的主题扩展或隔离构建的 CSS 生成源，不直接编辑压缩后的 dist，也不把覆盖强制下发给其他仓库。
+
+复核时在桌面、约 1024px 及 390px 窄屏检查标题、侧栏、目录与滚动范围。检查深浅主题和键盘导航、移动端打开/关闭侧栏；如果没有实际复测对应视口，就不要声称该视口已验证。现有 docsite 默认主题与托管模板不因此改变。
 
 ## 发布前检查清单
 

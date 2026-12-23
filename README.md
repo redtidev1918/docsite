@@ -16,7 +16,7 @@
 | 中英文目录、下载页、侧边栏的约定 | [文件与命名规范](docs/CONVENTIONS.md) |
 | 只改文档内容 | 直接编辑 `docs/*.md`，推送到 `main` |
 | 更新模板或托管 workflow | [升级模板](docs/UPGRADE.md) |
-| 编写技术教材、隔离公开产物与自动发布 | [教材站与发布指南](docs/LEARNING-SITE.md) · [可复用技能](skills/docsite-publish/SKILL.md) |
+| 编写技术教材、隔离公开产物与自动发布 | [教材站与发布指南](docs/LEARNING-SITE.md) · [可复用技能](#可复用技能) |
 
 正文和 `_sidebar.md` 由各仓库自己维护，`update` 不会覆盖它们。修改侧边栏后运行 `update`，生成 VitePress 所需的导航配置。
 
@@ -84,6 +84,12 @@ python3 docsite.py update
 ```
 
 `check` 校验托管文件、依赖锁、配置和下载页链路；`navcheck` 校验导航与生成 sidebar 一致性。下载页内容版本通过生成器的 `--check` 单独核对。
+
+## 可复用技能
+
+- [plain-chinese-docs](skills/plain-chinese-docs/SKILL.md)：中文技术文档写作与审改。
+- [source-diagrams](skills/source-diagrams/SKILL.md)：基于真实源码与固定版本证据的 C4 风格分层和 Mermaid 出图。
+- [docsite-publish](skills/docsite-publish/SKILL.md)：教程站、隔离公开构建、产物审计及静态部署。
 
 ## 功能范围
 

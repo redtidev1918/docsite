@@ -12,6 +12,8 @@ A technical learning site serves readers who need to learn a concept in order an
 4. **Make the prose stand on its own.** Use disclosure blocks for questions, answers, or long code examples. Add an interactive component when readers can learn by changing a condition and predicting the outcome. Explain the same mechanism in the prose.
 5. **Give readers context they can use with AI.** Offer a prompt that states what the reader knows, what result they want explained, and which references they can share. Keep the key branches, counterexamples, and evidence in the chapter. Have the author verify the source and conclusions before publication.
 
+For natural Chinese technical prose, use [plain-chinese-docs](https://github.com/redtidev1918/docsite/tree/main/skills/plain-chinese-docs). For source-grounded architecture, class, sequence and state diagrams, use [source-diagrams](https://github.com/redtidev1918/docsite/tree/main/skills/source-diagrams); verify implementations and revisions before drawing relationships.
+
 ## Navigation example
 
 Use the homepage to identify the audience and point to the first chapter and reference section. The sidebar links to standalone pages. The page outline handles headings within a chapter. Keep chapter numbers in the reading sequence and organize the reference section around the terms readers look up.
@@ -56,6 +58,32 @@ Use `--deny-file` with a UTF-8 file outside the output containing one forbidden 
 - Maintain after publication: read, fix and push. Run the same gate on production branch updates. Do not add release ceremonies, repeated approvals or planning documents for ordinary Markdown edits.
 
 See the reusable [docsite-publish skill](https://github.com/redtidev1918/docsite/tree/main/skills/docsite-publish) for agent workflows.
+
+## VitePress compatibility: sidebar scrollbar and long site titles
+
+A long title can overlap the sidebar scrollbar or navigation when the default sidebar is narrow. Reproduce the issue on the installed theme and browser before applying a fix: values that work for one site are not a global theme standard. A real publication using VitePress 1.6.4 used this local adjustment (the original width was about 272px):
+
+```css
+:root {
+  --vp-sidebar-width: 296px;
+}
+
+@media (min-width: 960px) {
+  .VPNavBarTitle.has-sidebar .title {
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .VPSidebar {
+    scrollbar-width: thin;
+  }
+}
+```
+
+Treat these values as a starting point, not a universal recommendation. If a title still does not fit, allow suitable wrapping or use a shorter title instead of hiding scrollbar access or overlaying content with absolute positioning. Selectors, variables and the 960px breakpoint depend on the default theme version; recheck after upgrades. Apply CSS in an author-owned theme extension or an isolated build's CSS source, not the minified dist output or a compulsory downstream template.
+
+Recheck title, sidebar, page outline and scroll behavior at desktop, around 1024px and a narrow 390px viewport. Check light/dark modes, keyboard navigation and mobile sidebar toggling. Do not claim a breakpoint was verified without actually testing it. The docsite default theme and managed template remain unchanged.
 
 ## Pre-publish checklist
 
