@@ -66,7 +66,7 @@ class SidebarThemeTestCase(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.assertEqual(docsite._v2_sidebar_theme_targets(root),
-                             [docsite.VP_SIDEBAR_FOLLOW, docsite.VP_THEME_ENTRY])
+                             [docsite.VP_SIDEBAR_FOLLOW, docsite.VP_LIVE_READING_UPDATES, docsite.VP_THEME_ENTRY])
             index = root / docsite.VP_THEME_ENTRY
             index.parent.mkdir(parents=True)
             index.write_text("// docsite: managed file", encoding="utf-8")
