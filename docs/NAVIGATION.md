@@ -86,3 +86,27 @@ V2 不再使用 Docsify alias/subMaxLevel，GLOBAL_SIDEBAR_ALIAS 与 HEADING_INJ
 从正文、搜索或上一页／下一页跳转时，默认主题会滚动左侧目录，让当前页条目出现在可见范围内。正文仍定位到链接指定的小节；同页小节跳转由右侧「本页目录」处理。侧栏不会自行打开移动端菜单。
 
 已自定义主题入口的站点不会被覆盖。如需启用，可导入 `SidebarFollow.vue`，把它挂到默认布局的 `sidebar-nav-after` 插槽。
+
+## 侧栏滚动条与长标题 {#sidebar-scrollbar-and-long-titles}
+
+如果默认主题的长标题挤到侧栏滚动条，先在当前主题和视口复现。下面是 VitePress 1.6.4 的局部样式示例，原侧栏约 272 px。不要把这些数值写进通用模板。
+
+```css
+:root {
+  --vp-sidebar-width: 296px;
+}
+
+@media (min-width: 960px) {
+  .VPNavBarTitle.has-sidebar .title {
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .VPSidebar {
+    scrollbar-width: thin;
+  }
+}
+```
+
+把样式放在项目自有的主题扩展或公开构建的 CSS 源文件，不改生成后的 `dist`。标题仍放不下时，缩短标题或允许换行，不隐藏滚动条。升级 VitePress 后，重新核对选择器和断点。至少检查宽屏、约 1024 px 和 390 px 窄屏上的标题、侧栏、键盘导航和深浅主题。

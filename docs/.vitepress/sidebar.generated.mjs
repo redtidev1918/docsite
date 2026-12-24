@@ -31,7 +31,7 @@ export default {
           "link": "/NAVIGATION"
         },
         {
-          "text": "编写技术教材站",
+          "text": "发布教材站",
           "link": "/LEARNING-SITE"
         },
         {
@@ -71,7 +71,7 @@ export default {
           "link": "/en/NAVIGATION"
         },
         {
-          "text": "Write a technical learning site",
+          "text": "Publish a learning site",
           "link": "/en/LEARNING-SITE"
         },
         {

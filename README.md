@@ -16,7 +16,7 @@
 | 中英文目录、下载页、侧边栏的约定 | [文件与命名规范](docs/CONVENTIONS.md) |
 | 只改文档内容 | 直接编辑 `docs/*.md`，推送到 `main` |
 | 更新模板或托管 workflow | [升级模板](docs/UPGRADE.md) |
-| 编写技术教材、隔离公开产物与自动发布 | [教材站与发布指南](docs/LEARNING-SITE.md) · [可复用技能](#可复用技能) |
+| 组织教材导航、隔离公开产物与验收构建 | [发布教材站](docs/LEARNING-SITE.md) · [可复用技能](#可复用技能) |
 
 正文和 `_sidebar.md` 由各仓库自己维护，`update` 不会覆盖它们。修改侧边栏后运行 `update`，生成 VitePress 所需的导航配置。
 

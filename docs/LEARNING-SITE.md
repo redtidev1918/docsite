@@ -1,94 +1,55 @@
-# 编写技术教材站
+# 发布教材站：导航、公开范围与构建验收
 
 **语言 / Language:** 中文 · [English](/en/LEARNING-SITE.md)
 
-技术教材站同时服务两类读者。初学者需要按概念依赖一路学下去，回访读者需要快速找到一个术语、实现或故障。先确定读者应能解释什么，再设计页面和导航。
+<span id="编写指南"></span>
 
-## 编写指南
+这页说明怎样组织教材站导航、从私有仓库生成公开站，以及上线前后检查什么。想改写章节正文，可以另看 [中文技术文档写作](https://github.com/redtidev1918/docsite/tree/main/skills/plain-chinese-docs)。
 
-1. **从读者能观察到的现象讲起。** 例如，文件上传到一半断开，重新连接后进度从中断处继续。先交代操作和结果，再解释客户端怎样查询服务器已接收的字节数。
-2. **每章讲清一条机制。** 写清入口、输入、条件、状态变化和结果。加一个能改变结果的反例，例如服务器找不到旧的上传会话。把术语定义放在第一次用到它的位置。
-3. **把依据放在结论旁边。** 引用实现时，链接固定版本的文件和行号。引用实测时，给出版本、环境、操作和观察结果。把源码推导和实测结果分别标明。示意代码应注明简化了什么。
-4. **让正文可以独立阅读。** 用原生折叠块收纳思考题、答案或长代码。机制适合动手观察时，再加交互组件。让读者改变一个条件并预测结果，正文仍应解释同一原理。
-5. **让读者带着上下文问 AI。** 提供可复制的问题，写清读者已经知道什么、要解释哪个结果，以及可公开引用的资料。正文保留关键分支、反例和证据。发布前由作者核对源码和结论。
+<span id="导航示例"></span>
 
-中文写作可复用 [plain-chinese-docs](https://github.com/redtidev1918/docsite/tree/main/skills/plain-chinese-docs)。需要结合实际代码绘制分层架构图、类图、时序或状态图时，使用 [source-diagrams](https://github.com/redtidev1918/docsite/tree/main/skills/source-diagrams)，先核对源码和版本再判断图的层次与关系。
+## 组织导航
 
-## 导航示例
+首页链接第一章和参考索引。侧边栏链接独立页面；各章的小节由页内目录组织。章节编号只用于阅读顺序。参考索引按读者会查找的词或问题分类。
 
-首页用一段话说明教材适合谁，并给出学习入口和反查入口。侧边栏只链接独立页面。各章的小节由页内目录组织。并列概念可以按读者需要查找的顺序放进索引，章节编号只用于学习主线。
+中文侧边栏写在 `docs/_sidebar.md`，英文侧边栏写在 `docs/en/_sidebar.md`。英文链接以 `/en/` 开头。修改后在站点仓库根目录运行：
 
-下面是 `docs/_sidebar.md` 的示例。请将路径换成仓库中真实存在的页面。
-
-```markdown
-- 开始
-  - [概览](/)
-  - [阅读路线](/learning/start.md)
-- 逐章学习
-  - [1. 一次上传如何开始](/learning/upload.md)
-  - [2. 客户端如何恢复上传](/learning/resume.md)
-- 按主题查找
-  - [术语索引](/reference/glossary.md)
-  - [故障排查](/reference/troubleshooting.md)
+```bash
+python3 /path/to/docsite/docsite.py update
+python3 /path/to/docsite/docsite.py navcheck .
 ```
 
-英文站单独维护 `docs/en/_sidebar.md`，对应页面使用 `/en/…` 路径。有较多参考资料时，可按站点主题的能力折叠参考分组，保留学习主线容易找到。修改侧边栏源文件后，在站点仓库根目录用 docsite CLI 运行 `update` 和 `navcheck .`。详见[导航规则](/NAVIGATION.md)。
+检查路径、分组和双语入口，详见[导航规则](/NAVIGATION.md)。
 
-## 教材与私有资料共仓时，单独生成公开站
+<span id="教材与私有资料共仓时-单独生成公开站"></span>
+<span id="教材与私有资料共仓时，单独生成公开站"></span>
 
-公开阅读站不要求源码仓库公开。把本地完整阅读站与公开产物分开；只有教材正文和明确批准的依赖进入公开构建。
+## 确定公开范围
 
-1. **确定允许公开的内容。** 列出页面、示例组件、组件引用的数据、图片和必要主题资源。不要复制整个 `docs/`、`public/` 或原有配置：构建钩子、开发中间件、搜索索引和主题导入都可能带出内部文件。
-2. **隔离构建。** 每次从空暂存目录复制白名单，生成独立配置，重写指向内部材料的链接（或者在公开副本中保留纯文本）。保留原始 Markdown。不要开放私有仓库的源码链接、编辑链接或内部文档入口；仅保留已确认可公开的引用。
-3. **验收真实产物。** 从锁文件构建后，检查部署目录中的所有 HTML、JS、CSS、JSON、SVG 等文本资产，以及允许的二进制资源。页面允许列表与文件扩展名应由作者维护，不能从本次构建结果反推。关闭源码映射，排除凭据、联系方式、本机路径、内部目录及私有图片；不能只检查 Markdown 或隐藏导航。
-4. **失败就不发布。** 把构建和审计放进同一条发布命令。GitHub Pages 的现有工作流可保留；需要公开站连接私有仓库时，可使用 Cloudflare Workers Static Assets 的 Git 集成，授权指定仓库与生产分支，关闭不需要的公开预览。根域名部署与 Pages 仓库子路径使用各自正确的 VitePress base。首次发布后检查主页、典型章节、搜索和排除路径；再验证一次正常的生产分支更新。具体平台命令以当前官方文档和项目所用 CLI 为准。
+私有仓库可以保留一份完整的本地阅读站。公开站从空暂存目录单独构建，只复制明确批准的页面、图片、组件和组件依赖的数据。
 
-仓库提供可选的通用产物门禁 [verify_public_dist.py](https://github.com/redtidev1918/docsite/blob/main/skills/docsite-publish/scripts/verify_public_dist.py)，仅依赖 Python 标准库。将 [示例策略](https://github.com/redtidev1918/docsite/blob/main/skills/docsite-publish/assets/public-policy.example.json) 复制到目标项目并改为实际页面；`files` 表示可选的精确文件，`assets` 按目录与扩展名允许构建资源：
+1. 维护公开内容白名单，不复制整个 `docs/` 或 `public/`。检查搜索索引、主题导入、静态文件复制和构建钩子是否会带出白名单外的内容。
+2. 为公开站生成独立配置。关闭源码映射和指向私有仓库的编辑链接，删掉或改写暂存副本里的内部链接。不改源 Markdown。
+3. 部署时只上传通过检查的产物目录。本地完整站的产物不进公开部署。设好目标路径对应的 VitePress `base`：根域名与 GitHub Pages 仓库子路径的配置不同。
+
+<span id="减少维护成本"></span>
+<span id="发布前检查清单"></span>
+
+## 验收构建和生产站
+
+1. **构建。** 用锁文件安装依赖（如 `npm ci`），运行目标站的公开构建命令。普通 docsite 使用 `npm run docs:build`；隔离公开站则使用该项目自己的构建入口。
+2. **检查实际产物。** 核对部署目录中的页面、资源和链接。扫描 HTML、JS、CSS、JSON、SVG 等文本产物，检查凭据、个人联系方式和内部路径。对允许的图片等二进制资源另做人工检查。不要用本次输出反推允许列表，也不要把隐藏导航当成访问控制。任何一项检查失败就停止部署。
+3. **回读生产站。** 打开首页、代表章节和已知锚点。检查站内搜索、语言切换和移动端侧栏，再直接访问一条应排除的私有路径。确认线上已部署本次版本。首次配置自动发布时，再用一次普通生产分支更新验证同一条发布链路。
+
+可选的 [verify_public_dist.py](https://github.com/redtidev1918/docsite/blob/main/skills/docsite-publish/scripts/verify_public_dist.py) 只依赖 Python 标准库。把[示例策略](https://github.com/redtidev1918/docsite/blob/main/skills/docsite-publish/assets/public-policy.example.json) 改成项目实际允许的页面和资源，再检查部署目录：
 
 ```bash
 python3 /path/to/docsite/skills/docsite-publish/scripts/verify_public_dist.py build/public/dist --policy public-policy.json
 ```
 
-可用 `--deny-file` 指定产物之外的 UTF-8 本地文件（一行一个禁止公开的字面量）。真实姓名、邮箱、内部仓库路径等不得提交到公共模板或公开 CI 日志；需要云端审计时从秘密存储生成该文件。默认只报告问题类别，不输出命中的值和文件名；`--show-paths` 仅用于本地定位。脚本检查输出白名单及若干泄露模式，但不解析二进制内容、不保证穷尽所有编码形式，也不代替正文链接、锚点、交互和人工隐私复核。默认 docsite 构建流程不变。
+需要匹配项目自己的敏感字面量时，把 `--deny-file` 指向产物之外的本地文件。不要把这些值提交到公开模板或打印到 CI 日志。脚本不能代替链接、锚点、交互和二进制资源检查。完整流程见 [docsite-publish](https://github.com/redtidev1918/docsite/tree/main/skills/docsite-publish)。
 
-## 减少维护成本
+<span id="vitepress-样式兼容-侧栏滚动条与长标题"></span>
+<span id="vitepress-样式兼容：侧栏滚动条与长标题"></span>
 
-- 一次修正一组有依赖关系的问题，优先消除“考的没教”、术语出现早于定义、章节承诺未兑现、示例条件与实际行为不一致。正文改完执行一次构建、链接/导航和产物检查即可；界面或交互修改才需要重点浏览器复核，不必每章反复冻结和解冻。
-- 区分技术正确性、教学连贯性和真实学习效果。构建通过只能证明工程检查成功；没有真实读者完成独立迁移任务时，不把学习效果标成已验。
-- 发布后边阅读边修正，生产分支更新触发同一条门禁。不要为普通 Markdown 编辑追加版本发行仪式、重复审批或额外规划文档。
-
-供 Agent 重用的简明流程位于 [docsite-publish 技能](https://github.com/redtidev1918/docsite/tree/main/skills/docsite-publish)。
-
-## VitePress 样式兼容：侧栏滚动条与长标题
-
-默认主题侧栏宽度较窄时，长站点标题可能与滚动条或导航区域重叠。先在当前主题和浏览器中复现问题，不把特定站点的参数当成全局主题规范。一次 VitePress 1.6.4 公开站实际修复采用了以下局部样式（原侧栏宽度约 272px）：
-
-```css
-:root {
-  --vp-sidebar-width: 296px;
-}
-
-@media (min-width: 960px) {
-  .VPNavBarTitle.has-sidebar .title {
-    font-size: 14px;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-
-  .VPSidebar {
-    scrollbar-width: thin;
-  }
-}
-```
-
-这组数值是一个经过使用的起点，而非所有主题的最佳尺寸。长到仍然放不下的标题应改用合理换行或缩短标题，不靠隐藏滚动条、绝对定位遮挡内容。选择器、变量及 960px 断点依赖 VitePress 默认主题版本，升级后重新核对。样式加到项目自己维护的主题扩展或隔离构建的 CSS 生成源，不直接编辑压缩后的 dist，也不把覆盖强制下发给其他仓库。
-
-复核时在桌面、约 1024px 及 390px 窄屏检查标题、侧栏、目录与滚动范围。检查深浅主题和键盘导航、移动端打开/关闭侧栏；如果没有实际复测对应视口，就不要声称该视口已验证。现有 docsite 默认主题与托管模板不因此改变。
-
-## 发布前检查清单
-
-- [ ] **正文可以顺着读。** 从首页进入第一章和下一章。检查标题顺序、先修概念、术语首次解释和反例是否齐全。
-- [ ] **依据支持结论。** 抽查固定版本链接和行号。确认示意、源码推导和实测各自写清范围。确认页面、图片和示例均可公开。
-- [ ] **导航和链接有效。** 用 `navcheck .` 检查侧栏与生成文件。另查正文链接、标题锚点、图片和大小写。改标题或文件名时，检查已有入口。
-- [ ] **构建成功。** 用锁文件安装依赖，运行 `npm ci` 和 `npm run docs:build`。在预览中打开首页、代表章节和反查页，检查中文标点附近的 Markdown、代码块、折叠块、搜索与移动端侧栏。双语站再抽查语言切换。
-- [ ] **交互可以操作。** 页面有交互示例时，用键盘或触屏改一个输入，核对结果和重置行为。再读正文，确认关键信息仍完整。
+VitePress 侧栏样式问题见[侧栏滚动条与长标题](/NAVIGATION.md#sidebar-scrollbar-and-long-titles)。

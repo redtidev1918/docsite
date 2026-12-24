@@ -46,3 +46,27 @@ For a small site, two to four categories are usually enough: Getting Started, Us
 Navigation accepts these two boolean fields. Unknown keys, wrong types and invalid JSON produce NAVIGATION_SCHEMA errors.
 
 The navigation workflow runs weekly and on relevant changes. If it fails, check the rule name and file path in the logs. `navcheck --all` checks navigation rules; build also checks links in the rendered pages.
+
+## Sidebar scrollbar and long titles {#sidebar-scrollbar-and-long-titles}
+
+If a long site title overlaps the sidebar scrollbar, reproduce it with the installed default theme and the affected viewport first. This local VitePress 1.6.4 workaround started with a sidebar about 272 px wide. Do not make the values default template settings.
+
+```css
+:root {
+  --vp-sidebar-width: 296px;
+}
+
+@media (min-width: 960px) {
+  .VPNavBarTitle.has-sidebar .title {
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .VPSidebar {
+    scrollbar-width: thin;
+  }
+}
+```
+
+Apply the rules in a site-owned theme extension or in the public build's CSS source, not in generated `dist` files. If the title still does not fit, shorten it or allow it to wrap instead of hiding the scrollbar. Recheck selectors and breakpoints after upgrades. Test the title, sidebar, keyboard navigation, and light and dark modes at a wide desktop size, around 1024 px, and at 390 px.

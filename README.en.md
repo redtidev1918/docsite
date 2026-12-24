@@ -32,7 +32,7 @@ python3 /tmp/docsite/docsite.py build
 
 Review the diff, backups and disabled legacy workflow. Remove legacy files after the build and preview pass. Upgrade each repository in its own PR.
 
-For technical learning sites, private-source/public-site isolation, and automatic publication, see the [learning site guide](docs/en/LEARNING-SITE.md) and the reusable skills:
+For navigation, public scope, and build checks, see [Publish a learning site](docs/en/LEARNING-SITE.md) and the reusable skills:
 
 - [plain-chinese-docs](skills/plain-chinese-docs/SKILL.md): clear Chinese technical writing and editing.
 - [source-diagrams](skills/source-diagrams/SKILL.md): evidence-grounded C4-style and Mermaid diagrams.
