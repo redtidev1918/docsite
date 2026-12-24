@@ -41,7 +41,7 @@ jobs:
         run: |
           gh auth setup-git --hostname github.com
           mkdir -p repos
-          for r in PixivFlow pixiv-token-getter pixivflow-telepost-deploy TelePost \
+          for r in PixivFlow pixiv-token-getter TelePost \
                    DAKit TelePress pixivflow-webui ParaNote \
                    DeviantDrop deviantart-downloader DAViewer NekoTime releasegraph \
                    docsite; do
