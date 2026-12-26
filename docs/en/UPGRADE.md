@@ -49,6 +49,12 @@ For an unmerged PR, discard only tracked changes belonging to the migration and 
 
 When migrating several repositories, start with one. Check the live pages and the release → commit → dispatch → Pages flow before moving on. Submit a separate PR for each repository.
 
+## Synchronize downstream releases and docs {#downstream-release-docs}
+
+When a tool adds a command or option, update the guide and generated CLI reference in the **tool repository**. The shared docsite explains the workflow and links to the downstream guide instead of duplicating command details. For example, the [DevKit build resources guide](https://redtidev1918.github.io/UEAgentDevKit/en/Guides/HYGIENE.html) owns its commands, scope, and verification steps.
+
+Verify three milestones separately: documentation merged, release artifacts available from the intended registries, and the new pages live on Pages. Refresh version-specific download links only after the release tag and assets are available. Then open both language pages and verify the new section, cross-links, and download version. Label untested runtime behavior as pending; a deployed documentation page is not runtime evidence.
+
 ## Template sources and checks
 
 V2 uses template/.github/workflows/docs.yml: Node 22 → npm ci → VitePress → dist artifact. V1 retains template/docs.yml and legacy shells for compatibility. Change templates, then distribute with update.

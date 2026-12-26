@@ -50,6 +50,12 @@ python3 /tmp/docsite/docsite.py preview
 
 迁移多个仓库时，先选一个试点，检查线上页面和下载页的 release → commit → dispatch → Pages 流程。确认正常后，再逐个迁移其余仓库，每个仓库单独提交 PR。
 
+## 同步下游工具的发版与文档 {#downstream-release-docs}
+
+工具新增命令或选项时，先更新**工具仓库**里的使用指南和生成的 CLI 参考。通用文档站只记录通用流程，用链接指向下游指南，不另存一份参数说明。以 [DevKit 构建资源指南](https://redtidev1918.github.io/UEAgentDevKit/Guides/HYGIENE.html#build-resources) 为例，命令、支持范围和验收方法都由 DevKit 维护。
+
+上线时分别核对三件事：源码文档已合、发行包和注册表已可下载、Pages 已显示新版。不能用其中一项替代另外两项。发布跑着时，依赖正式版本的下载页等标签和产物可用后再刷新；站点部署后打开中英实际页面，确认新增小节、互链和当前下载版本。没有工具运行证据的说明标为「待验证」，不要把网页可见写成工具已实测。
+
 ## 模板位置
 
 v2 的 Pages 模板在 `template/.github/workflows/docs.yml`，使用 Node 22 安装依赖、构建并上传 dist。v1 使用 `template/docs.yml` 和旧外壳模板。修改对应模板，再运行 update 同步到目标仓库。
